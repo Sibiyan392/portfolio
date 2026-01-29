@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Nompumelelo Sibiya | Full Stack Developer & Cloud AI Enthusiast</title>
+       <meta name="description" content="Portfolio of Nompumelelo Sibiya - Passionate Full Stack Developer and Cloud AI Enthusiast creating innovative digital solutions.">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0078d4;
+            --primary-dark: #005a9e;
+            --secondary: #107c10;
+            --accent: #00bcf2;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #107c10;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --text-light: #6c757d;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+            --section-padding: 5rem 0;
+            --max-width: 1200px;
+            --gradient-primary: linear-gradient(135deg, #0078d4 0%, #005a9e 100%);
+            --gradient-accent: linear-gradient(135deg, #00bcf2 0%, #0099bc 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 120, 212, 0.25);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .section {
+            padding: var(--section-padding);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .profile-image:hover {
+            transform: scale(1.03);
+            border-color: var(--accent);
+        }
+
+        .header-title {
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            max-width: 700px;
+            font-weight: 300;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: var(--transition);
+        }
+
+        .header-badge:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--gradient-accent);
+            transform: translateY(-3px);
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 120, 212, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 188, 242, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .about-highlight {
+            background: linear-gradient(135deg, rgba(0, 120, 212, 0.05) 0%, rgba(0, 188, 242, 0.05) 100%);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary);
+            margin: 1rem 0;
+        }
+
+        .about-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 100%;
+            min-height: 400px;
+            background: linear-gradient(135deg, rgba(0, 120, 212, 0.1), rgba(0, 188, 242, 0.1)),
+                        url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop') center/cover;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--dark);
+        }
+
+        .skill-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .skill-card ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .skill-card li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0;
+        }
+
+        .skill-card li::before {
+            content: '▸';
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Projects Section */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+
+        .project-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+            line-height: 1.7;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            background-color: rgba(0, 120, 212, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Certifications Section */
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .certification-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid var(--primary);
+        }
+
+        .certification-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .certification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .certification-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .certification-issuer {
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .certification-date {
+            background: rgba(0, 120, 212, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .certification-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .certification-credentials {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .certification-id {
+            font-size: 0.85rem;
+            color: var(--gray);
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        /* Certificate Categories */
+        .cert-category {
+            margin-bottom: 4rem;
+        }
+
+        .cert-category-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-light);
+            color: var(--dark);
+        }
+
+        .cert-category-title i {
+            margin-right: 0.75rem;
+            color: var(--primary);
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.25rem;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-value {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, var(--accent), #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+            font-weight: 300;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: var(--transition);
+        }
+
+        .footer-social-link:hover {
+            background: var(--gradient-accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+            box-shadow: 0 5px 15px rgba(0, 120, 212, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 120, 212, 0.4);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
+        .delay-3 { transition-delay: 0.6s; }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .about-image {
+                min-height: 350px;
+            }
+            
+            .section-title {
+                font-size: 2.25rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2.5rem;
+            }
+            
+            .header-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .projects-container, .certifications-grid, .skills-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .badge-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.75rem;
+            }
+            
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.5rem;
+            }
+
+            .certification-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-title {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .profile-image {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .certification-credentials {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-bg"></div>
+        <div class="container">
+            <div class="header-content">
+                <img src="grad.png" alt="Nompumelelo Sibiya" class="profile-image fade-in">
+                <h1 class="header-title fade-in delay-1">Nompumelelo Sibiya</h1>
+                <p class="header-subtitle fade-in delay-1">Full Stack Developer | Cloud & AI | Data Enthusiast</p>
+                <div class="badge-container fade-in delay-2">
+                    <div class="header-badge">
+                        <i class="fas fa-graduation-cap"></i> Advanced Diploma in ICT
+                    </div>
+                    <div class="header-badge">
+                        <i class="fab fa-microsoft"></i> Microsoft Azure Certified
+                    </div>
+                    <div class="header-badge">
+                        <i class="fas fa-laptop-code"></i> Full-Stack Developer
+                    </div>
+                </div>
+                <div class="social-links fade-in delay-3">
+                    <a href="https://www.linkedin.com/in/nompumelelo-sibiya-532455228/" class="social-link" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/Sibiyan392" class="social-link" target="_blank" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:sibiyan392@gmail.com" class="social-link" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+   <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+           
+            <div class="about-content">
+                <div class="about-text">
+                   <p>I'm a passionate Full Stack Developer with a strong foundation in both frontend and backend technologies. My journey includes completing a Diploma in ICT Applications Development (2021-2024) followed by an Advanced Diploma (2025), providing me with comprehensive knowledge of software engineering principles.</p>
+                    
+                    <div class="about-highlight animate-fade-in delay-2">
+                        <p>I specialize in creating complete web applications - from intuitive user interfaces to scalable backend systems and database management. My approach combines certified cloud expertise with practical development skills to build robust, efficient solutions.</p>
+                    </div>
+                    
+                    <p>Beyond coding, I have valuable experience as a Scrum Master at the Mpumalanga AI Hackathon 2025, where I led a team to develop innovative solutions. I'm particularly passionate about data - from cleaning and processing to creating meaningful visualizations that drive decision-making.</p>
+                    
+                    <p>As a developer, I engineer complete solutions: designing databases, creating intuitive interfaces, implementing thorough testing, and deploying to the cloud to ensure reliable, high-quality applications.</p>
+                    
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop" 
+                         alt="Developer workspace" 
+                         style="border-radius: var(--border-radius);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section" style="background-color: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title fade-in">Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-card fade-in delay-1">
+                    <h3><div class="skill-icon"><i class="fas fa-code"></i></div> Development</h3>
+                    <ul>
+                        <li>Python (Django, Flask, Data Science)</li>
+                        <li>JavaScript & TypeScript (React, Node.js)</li>
+                        <li>Kotlin & Android Development</li>
+                        <li>Java Spring Boot</li>
+                        <li>HTML5, CSS3 & Modern Frameworks</li>
+                        <li>Responsive Web Design</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-card fade-in delay-2">
+                    <h3><div class="skill-icon"><i class="fas fa-cloud"></i></div> Cloud & Azure</h3>
+                    <ul>
+                        <li>Microsoft Azure Fundamentals (AZ-900)</li>
+                        <li>Microsoft Azure AI Fundamentals (AI-900)</li>
+                        <li>Firebase (Auth, Firestore, Functions)</li>
+                        <li>Cloud Architecture & Deployment</li>
+                        <li>RESTful APIs & Microservices</li>
+                        <li>Cloud Security & Best Practices</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-card fade-in delay-3">
+                    <h3><div class="skill-icon"><i class="fas fa-database"></i></div> Data & DevOps</h3>
+                    <ul>
+                        <li>MongoDB & NoSQL Database Design</li>
+                        <li>SQL (MySQL, PostgreSQL, Optimization)</li>
+                        <li>Advanced Git & GitHub Workflows</li>
+                        <li>Docker & Containerization</li>
+                        <li>CI/CD with GitHub Actions</li>
+                        <li>Cybersecurity Fundamentals</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Projects</h2>
+            <div class="projects-container">
+                <!-- Mental Health Project -->
+                <div class="project-card fade-in delay-1">
+                    <img src="https://images.unsplash.com/photo-1596524430615-b46475ddff6e?q=80&w=2070&auto=format&fit=crop" alt="Mental Health App" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">AI Mental Health Companion</h3>
+                        <p class="project-description">Comprehensive mental wellness application featuring facial emotion recognition to track user moods, an empathetic chatbot for emotional support, and personalized wellbeing recommendations. Integrates computer vision with conversational AI for holistic mental health monitoring.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">OpenCV</span>
+                            <span class="tech-tag">TensorFlow</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">Dialogflow</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Weather Project -->
+                <div class="project-card fade-in delay-2">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="AI Weather App" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">AI-Powered Weather & Crop Prediction</h3>
+                        <p class="project-description">Full-stack application using Python Flask and Firebase that integrates machine learning models with weather APIs to provide agricultural insights and crop recommendations for farmers.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">Machine Learning</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Language Learning App -->
+                <div class="project-card fade-in delay-3">
+                    <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?q=80&w=2071&auto=format&fit=crop" alt="Language Learning App" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">Language Learning Mobile Application</h3>
+                        <p class="project-description">Android application developed with Kotlin and Jetpack Compose featuring speech recognition, personalized learning paths, and progress tracking with Firebase backend integration.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Kotlin</span>
+                            <span class="tech-tag">Android</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">Jetpack Compose</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fade-in" style="text-align: center; margin-top: 3rem;">
+                <a href="https://github.com/Sibiyan392" class="btn btn-primary" target="_blank">
+                    <i class="fab fa-github"></i> View GitHub Portfolio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section" style="background-color: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title fade-in">Certifications & Credentials</h2>
+            
+            <!-- Microsoft Azure Certifications -->
+            <div class="cert-category">
+                <h3 class="cert-category-title fade-in"><i class="fab fa-microsoft"></i> Microsoft Azure</h3>
+                <div class="certifications-grid">
+                    <!-- Microsoft Azure AI Fundamentals -->
+                    <div class="certification-card fade-in delay-1">
+                        <div class="certification-header">
+                            <div>
+                                <h4 class="certification-title">Microsoft Azure AI Fundamentals (AI-900)</h4>
+                                <p class="certification-issuer"><i class="fab fa-microsoft"></i> Microsoft</p>
+                            </div>
+                            <span class="certification-date">2025</span>
+                        </div>
+                        <p class="certification-description">Validates foundational knowledge of machine learning and AI concepts on Azure, including AI workloads, responsible AI principles, and Azure AI services.</p>
+                        <div class="certification-credentials">
+                            <a href="https://learn.microsoft.com/en-us/users/nompumelelomagnificentsibiya-0995/credentials/5d1ac20fb8372d2e" class="btn btn-primary" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Verify Credential
+                            </a>
+                        </div>
+                        <p class="certification-id">Credential ID: 5d1ac20fb8372d2e</p>
+                    </div>
+                    
+                    <!-- Microsoft Azure Fundamentals -->
+                    <div class="certification-card fade-in delay-2">
+                        <div class="certification-header">
+                            <div>
+                                <h4 class="certification-title">Microsoft Azure Fundamentals (AZ-900)</h4>
+                                <p class="certification-issuer"><i class="fab fa-microsoft"></i> Microsoft</p>
+                            </div>
+                            <span class="certification-date">2025</span>
+                        </div>
+                        <p class="certification-description">Demonstrates foundational knowledge of cloud concepts, Azure services, security, privacy, compliance, and pricing models.</p>
+                        <div class="certification-credentials">
+                            <a href="https://learn.microsoft.com/api/credentials/share/en-us/NompumeleloMagnificentSibiya-0995/F9ED2DC8A7E2D3C5?sharingId=F10439E507DF667B" class="btn btn-primary" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Verify Credential
+                            </a>
+                        </div>
+                        <p class="certification-id">Credential ID: F9ED2DC8A7E2D3C5</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Development Certifications -->
+            <div class="cert-category">
+                <h3 class="cert-category-title fade-in"><i class="fas fa-code"></i> Development & Programming</h3>
+                <div class="certifications-grid">
+                    <!-- Responsive Web Design -->
+                    <div class="certification-card fade-in delay-1">
+                        <div class="certification-header">
+                            <div>
+                                <h4 class="certification-title">Responsive Web Design</h4>
+                                <p class="certification-issuer"><i class="fas fa-laptop-code"></i> freeCodeCamp</p>
+                            </div>
+                            <span class="certification-date">2025</span>
+                        </div>
+                        <p class="certification-description">Certified in modern web development, responsive design principles, HTML5, CSS3, and accessibility standards for creating professional websites.</p>
+                        <div class="certification-credentials">
+                            <a href="https://www.freecodecamp.org/certification/sibiyan392/responsive-web-design" class="btn btn-outline" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </a>
+                        </div>
+                        <p class="certification-id">Certification ID: sibiyan392</p>
+                    </div>
+                    
+                    <!-- Python Fundamentals -->
+                    <div class="certification-card fade-in delay-2">
+                        <div class="certification-header">
+                            <div>
+                                <h4 class="certification-title">Python Fundamentals for Beginners</h4>
+                                <p class="certification-issuer"><i class="fab fa-python"></i> Great Learning</p>
+                            </div>
+                            <span class="certification-date">2024</span>
+                        </div>
+                        <p class="certification-description">Comprehensive training in Python programming fundamentals, data structures, algorithms, and basic application development.</p>
+                        <div class="certification-credentials">
+                            <a href="https://www.mygreatlearning.com/certificate/CXYUOOVW" class="btn btn-outline" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </a>
+                        </div>
+                        <p class="certification-id">Certificate ID: CXYUOOVW</p>
+                    </div>
+                    
+                    <!-- Database Management -->
+                    <div class="certification-card fade-in delay-3">
+                        <div class="certification-header">
+                            <div>
+                                <h4 class="certification-title">Database Management System</h4>
+                                <p class="certification-issuer"><i class="fas fa-database"></i> Great Learning</p>
+                            </div>
+                            <span class="certification-date">2024</span>
+                        </div>
+                        <p class="certification-description">Expertise in database design, normalization, SQL query optimization, transaction management, and database administration principles.</p>
+                        <div class="certification-credentials">
+                            <a href="https://www.mygreatlearning.com/certificate/PBICQUMF" class="btn btn-outline" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </a>
+                        </div>
+                        <p class="certification-id">Certificate ID: PBICQUMF</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Credentials -->
+            <div class="cert-category">
+                <h3 class="cert-category-title fade-in"><i class="fas fa-graduation-cap"></i> Academic Credentials</h3>
+                <div class="certifications-grid">
+                    <!-- Advanced Diploma -->
+                    <div class="certification-card fade-in delay-1">
+                        <div class="certification-header">
+                            <div>
+                                <h4 class="certification-title">Advanced Diploma in ICT Applications Development</h4>
+                                <p class="certification-issuer"><i class="fas fa-university"></i> Academic Institution</p>
+                            </div>
+                            <span class="certification-date">2025</span>
+                        </div>
+                        <p class="certification-description">Advanced studies focusing on cloud computing, cybersecurity, enterprise systems, software architecture, and DevOps principles.</p>
+                        <p class="certification-description"><strong>Key Modules:</strong> Cloud Computing, Cybersecurity, Enterprise Database Management, DevOps, Software Architecture, Advanced Programming</p>
+                    </div>
+                    
+                    <!-- Diploma -->
+                    <div class="certification-card fade-in delay-2">
+                        <div class="certification-header">
+                            <div>
+                                <h4 class="certification-title">Diploma in ICT Applications Development</h4>
+                                <p class="certification-issuer"><i class="fas fa-university"></i> Academic Institution</p>
+                            </div>
+                            <span class="certification-date">2021-2024</span>
+                        </div>
+                        <p class="certification-description">Comprehensive training in software engineering, database management, web technologies, programming fundamentals, and system analysis.</p>
+                        <p class="certification-description"><strong>Key Achievements:</strong> Built multiple full-stack applications, database systems, and mobile applications as academic projects.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements & Awards -->
+            <div class="cert-category">
+                <h3 class="cert-category-title fade-in"><i class="fas fa-trophy"></i> Achievements & Awards</h3>
+                <div class="certifications-grid">
+                    <!-- Hackathon Winner -->
+                    <div class="certification-card fade-in delay-1">
+                        <div class="certification-header">
+                            <div>
+                                <h4 class="certification-title">Mpumalanga AI Hackathon - Winner</h4>
+                                <p class="certification-issuer"><i class="fas fa-award"></i> Hackathon Competition</p>
+                            </div>
+                            <span class="certification-date">2024</span>
+                        </div>
+                        <p class="certification-description">Developed innovative AI solution with team. Awarded Huawei Y91 smartphone for outstanding contribution and technical implementation.</p>
+                        <p class="certification-description"><strong>Skills Demonstrated:</strong> AI Integration, Team Collaboration, Agile Development, Problem-Solving, Technical Implementation</p>
+                    </div>
+                    
+                    <!-- Scrum Master -->
+                    <div class="certification-card fade-in delay-2">
+                        <div class="certification-header">
+                            <div>
+                                <h4 class="certification-title">Scrum Master - Mpumalanga AI Hackathon</h4>
+                                <p class="certification-issuer"><i class="fas fa-users"></i> Leadership Role</p>
+                            </div>
+                            <span class="certification-date">2025</span>
+                        </div>
+                        <p class="certification-description">Led a multidisciplinary team as Scrum Master in competitive hackathon. Facilitated agile development, removed impediments, managed sprints, and delivered functional AI prototype.</p>
+                        <p class="certification-description"><strong>Leadership Skills:</strong> Team Coordination, Agile Methodology, Project Management, Communication, Problem Resolution</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View All Certifications -->
+            <div class="fade-in" style="text-align: center; margin-top: 4rem;">
+                <a href="https://www.linkedin.com/in/nompumelelo-sibiya-532455228/details/certifications/" class="btn btn-primary" target="_blank">
+                    <i class="fab fa-linkedin"></i> View All Certifications on LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Contact Me</h2>
+            <div class="contact-info fade-in delay-1">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <span class="contact-label">Email</span>
+                        <a href="mailto:sibiyan392@gmail.com" class="contact-value">sibiyan392@gmail.com</a>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-text">
+                        <span class="contact-label">Phone</span>
+                        <a href="tel:+27712116568" class="contact-value">+27 71 211 6568</a>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin-in"></i>
+                    </div>
+                    <div class="contact-text">
+                        <span class="contact-label">LinkedIn</span>
+                        <a href="https://www.linkedin.com/in/nompumelelo-sibiya-532455228/" target="_blank" class="contact-value">Nompumelelo Sibiya</a>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <div class="contact-text">
+                        <span class="contact-label">GitHub</span>
+                        <a href="https://github.com/Sibiyan392" target="_blank" class="contact-value">@Sibiyan392</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="mailto:sibiyan392@gmail.com" class="btn btn-primary fade-in delay-2">
+                    <i class="fas fa-paper-plane"></i> Send Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Nompumelelo Sibiya</div>
+                <div class="footer-links">
+                    <a href="#about" class="footer-link">About</a>
+                    <a href="#skills" class="footer-link">Skills</a>
+                    <a href="#projects" class="footer-link">Projects</a>
+                    <a href="#certifications" class="footer-link">Certifications</a>
+                    <a href="#contact" class="footer-link">Contact</a>
+                </div>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/in/nompumelelo-sibiya-532455228/" class="footer-social-link" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/Sibiyan392" class="footer-social-link" target="_blank" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:sibiyan392@gmail.com" class="footer-social-link" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+                <p class="footer-copyright">&copy; <span id="current-year"></span> Nompumelelo Sibiya. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Set current year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Back to top button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Certificate card hover effect
+        document.querySelectorAll('.certification-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
